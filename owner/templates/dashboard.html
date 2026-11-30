@@ -1,0 +1,90 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Dashboard | Owner Panel{% endblock %}
+{% block page_heading %}Dashboard{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+    <div>
+        <h2>Overview</h2>
+        <p style="color:#64748b; margin-top:4px;">
+            Welcome back, {{ request.user.username }}!
+        </p>
+    </div>
+</div>
+
+<!-- Statistics -->
+<div class="stats-grid">
+
+    <div class="stat-card">
+        <h3>{{ total_projects }}</h3>
+        <p>Total Projects</p>
+    </div>
+
+    <div class="stat-card">
+        <h3>{{ total_skills }}</h3>
+        <p>Total Skills</p>
+    </div>
+
+    <div class="stat-card">
+        <h3>{{ total_experience }}</h3>
+        <p>Experience</p>
+    </div>
+
+    <div class="stat-card">
+        <h3>{{ total_education }}</h3>
+        <p>Education</p>
+    </div>
+
+    <div class="stat-card">
+        <h3>{{ total_certifications }}</h3>
+        <p>Certifications</p>
+    </div>
+
+    <div class="stat-card">
+        <h3>{{ unread_messages }}</h3>
+        <p>Unread Messages</p>
+    </div>
+
+</div>
+
+<!-- Quick Access -->
+<div class="card">
+    <h3 style="font-size:14px; margin-bottom:12px;">Quick Access</h3>
+
+    <div style="display:flex; flex-wrap:wrap; gap:8px;">
+
+        <a href="{% url 'owner:profile' %}" class="btn">
+            Edit Profile
+        </a>
+
+        <a href="{% url 'owner:skill_list' %}" class="btn">
+            Manage Skills
+        </a>
+
+        <a href="{% url 'owner:project_list' %}" class="btn">
+            Manage Projects
+        </a>
+
+        <a href="{% url 'owner:experience_list' %}" class="btn">
+            Manage Experience
+        </a>
+
+        <a href="{% url 'owner:education_list' %}" class="btn">
+            Manage Education
+        </a>
+
+        <a href="{% url 'owner:certification_list' %}" class="btn">
+            Manage Certifications
+        </a>
+
+        <a href="{% url 'owner:message_list' %}" class="btn btn-secondary">
+            View Messages
+        </a>
+
+    </div>
+</div>
+
+{% endblock %}

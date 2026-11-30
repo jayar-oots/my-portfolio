@@ -1,0 +1,18 @@
+# Virtual environment
+env/
+venv/
+
+# Environment secrets
+.env
+
+# Django
+__pycache__/
+*.py[cod]
+
+# Database
+db.sqlite3
+
+# Collected static files
+staticfiles/
+
+# Uploaded media (we will handle deployment backup separately)

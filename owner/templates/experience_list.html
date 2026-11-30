@@ -1,0 +1,135 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Experience | Owner Panel{% endblock %}
+{% block page_heading %}Experience Management{% endblock %}
+
+{% block content %}
+
+
+<div class="card">
+    <h3>
+        {% if editing_experience %}
+            Edit Experience
+        {% else %}
+            Add New Experience
+        {% endif %}
+    </h3>
+
+    <form method="POST">
+        {% csrf_token %}
+        <input type="hidden" name="action" value="save">
+
+        {% if editing_experience %}
+            <input type="hidden" name="experience_id" value="{{ editing_experience.id }}">
+        {% endif %}
+
+        {% if form.non_field_errors %}
+            <div style="color:#dc2626; background:#fee2e2; padding:10px; border-radius:6px; margin-bottom:12px;">
+                {{ form.non_field_errors }}
+            </div>
+        {% endif %}
+
+        {% for field in form %}
+            <div class="form-group" style="margin-bottom:15px;">
+
+                <label for="{{ field.id_for_label }}">
+                    {{ field.label }}
+                </label>
+
+                {{ field }}
+
+                {% if field.help_text %}
+                    <small style="color:#64748b;">{{ field.help_text }}</small>
+                {% endif %}
+
+                {% if field.errors %}
+                    <div style="color:#dc2626; background:#fee2e2; padding:8px; border-radius:5px; margin-top:5px;">
+                        {% for error in field.errors %}
+                            <div>⚠ {{ error }}</div>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+
+            </div>
+        {% endfor %}
+
+        <button type="submit" class="btn">
+            {% if editing_experience %}
+                Update Experience
+            {% else %}
+                Add Experience
+            {% endif %}
+        </button>
+
+        {% if editing_experience %}
+            <a href="{% url 'owner:experience_list' %}" class="btn">
+                Cancel Edit
+            </a>
+        {% endif %}
+    </form>
+</div>
+
+
+<div class="card table-wrapper">
+    <table>
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Role</th>
+                <th>Company</th>
+                <th>Period</th>
+                <th>Current</th>
+                <th>Visibility</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for experience in experiences %}
+            <tr>
+                <td>{{ forloop.counter }}</td>
+                <td>{{ experience.role }}</td>
+                <td>{{ experience.company }}</td>
+                <td>
+                    {{ experience.start_date }} -
+                    {% if experience.is_current %}
+                        Present
+                    {% else %}
+                        {{ experience.end_date|default:"Not specified" }}
+                    {% endif %}
+                </td>
+                <td>
+                    {% if experience.is_current %}Yes{% else %}No{% endif %}
+                </td>
+                <td>
+                    {% if experience.is_visible %}Visible{% else %}Hidden{% endif %}
+                </td>
+                <td>
+                    <a href="{% url 'owner:experience_list' %}?edit={{ experience.id }}"
+                       class="btn">Edit</a>
+
+                    <form method="POST" style="display:inline;">
+                        {% csrf_token %}
+                        <input type="hidden" name="action" value="delete">
+                        <input type="hidden" name="experience_id" value="{{ experience.id }}">
+
+                        <button type="submit"
+                                class="btn"
+                                style="background:#dc2626;"
+                                onclick="return confirm('Delete this experience?');">
+                            Delete
+                        </button>
+                    </form>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="7">No experience added yet.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}

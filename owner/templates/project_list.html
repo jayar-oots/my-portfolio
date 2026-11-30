@@ -1,0 +1,116 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Projects | Owner Panel{% endblock %}
+{% block page_heading %}Projects Management{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+    <div>
+        <h2>My Projects</h2>
+        <p style="color:#64748b;">Manage all your projects in one place.</p>
+    </div>
+</div>
+
+<div class="card">
+    <h3>
+        {% if editing_project %}
+            Edit Project
+        {% else %}
+            Add New Project
+        {% endif %}
+    </h3>
+
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        <input type="hidden" name="action" value="save">
+
+        {% if editing_project %}
+            <input type="hidden" name="project_id" value="{{ editing_project.id }}">
+        {% endif %}
+
+        {{ form.as_p }}
+
+        <button type="submit" class="btn">
+            {% if editing_project %}
+                Update Project
+            {% else %}
+                Add Project
+            {% endif %}
+        </button>
+
+        {% if editing_project %}
+            <a href="{% url 'owner:project_list' %}" class="btn">Cancel Edit</a>
+        {% endif %}
+    </form>
+</div>
+
+<div class="page-header">
+    <h2>Saved Projects ({{ projects.count }})</h2>
+</div>
+
+<div class="card table-wrapper">
+    <table>
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Project</th>
+                <th>Description</th>
+                <th>Featured</th>
+                <th>Visibility</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for project in projects %}
+            <tr>
+                <td>{{ forloop.counter }}</td>
+                <td>{{ project.title }}</td>
+                <td>{{ project.short_description }}</td>
+
+                <td>
+                    {% if project.is_featured %}
+                        Yes
+                    {% else %}
+                        No
+                    {% endif %}
+                </td>
+
+                <td>
+                    {% if project.is_visible %}
+                        Visible
+                    {% else %}
+                        Hidden
+                    {% endif %}
+                </td>
+
+                <td>
+                    <a href="{% url 'owner:project_list' %}?edit={{ project.id }}"
+                       class="btn">Edit</a>
+
+                    <form method="POST" style="display:inline;">
+                        {% csrf_token %}
+                        <input type="hidden" name="action" value="delete">
+                        <input type="hidden" name="project_id" value="{{ project.id }}">
+
+                        <button type="submit"
+                                class="btn"
+                                style="background:#dc2626;"
+                                onclick="return confirm('Delete this project?');">
+                            Delete
+                        </button>
+                    </form>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="6">No projects added yet.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}

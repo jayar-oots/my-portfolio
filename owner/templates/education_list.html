@@ -1,0 +1,142 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Education | Owner Panel{% endblock %}
+{% block page_heading %}Education Management{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+    <div>
+        <h2>My Education</h2>
+        <p style="color:#64748b;">Manage your academic qualifications.</p>
+    </div>
+</div>
+
+<div class="card">
+    <h3>
+        {% if editing_education %}
+            Edit Education
+        {% else %}
+            Add Education
+        {% endif %}
+    </h3>
+
+    <form method="POST">
+        {% csrf_token %}
+        <input type="hidden" name="action" value="save">
+
+        {% if editing_education %}
+            <input type="hidden" name="education_id" value="{{ editing_education.id }}">
+        {% endif %}
+
+        {% if form.non_field_errors %}
+            <div style="color:#dc2626; background:#fee2e2; padding:10px; border-radius:6px; margin-bottom:12px;">
+                {{ form.non_field_errors }}
+            </div>
+        {% endif %}
+
+        {% for field in form %}
+            <div class="form-group" style="margin-bottom:15px;">
+
+                <label for="{{ field.id_for_label }}">
+                    {{ field.label }}
+                </label>
+
+                {{ field }}
+
+                {% if field.help_text %}
+                    <small style="color:#64748b;">{{ field.help_text }}</small>
+                {% endif %}
+
+                {% if field.errors %}
+                    <div style="color:#dc2626; background:#fee2e2; padding:8px; border-radius:5px; margin-top:5px;">
+                        {% for error in field.errors %}
+                            <div>⚠ {{ error }}</div>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+
+            </div>
+        {% endfor %}
+
+        <button type="submit" class="btn">
+            {% if editing_education %}
+                Update Education
+            {% else %}
+                Add Education
+            {% endif %}
+        </button>
+
+        {% if editing_education %}
+            <a href="{% url 'owner:education_list' %}" class="btn">
+                Cancel Edit
+            </a>
+        {% endif %}
+    </form>
+</div>
+
+<div class="page-header">
+    <h2>Saved Education ({{ educations.count }})</h2>
+</div>
+
+<div class="card table-wrapper">
+    <table>
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Qualification</th>
+                <th>Institution</th>
+                <th>Specialization</th>
+                <th>Year</th>
+                <th>Visibility</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for education in educations %}
+            <tr>
+                <td>{{ forloop.counter }}</td>
+                <td>{{ education.qualification }}</td>
+                <td>{{ education.institution }}</td>
+                <td>{{ education.specialization|default:"-" }}</td>
+                <td>
+                    {{ education.start_year }} -
+                    {{ education.end_year|default:"Ongoing" }}
+                </td>
+                <td>
+                    {% if education.is_visible %}
+                        Visible
+                    {% else %}
+                        Hidden
+                    {% endif %}
+                </td>
+                <td>
+                    <a href="{% url 'owner:education_list' %}?edit={{ education.id }}"
+                       class="btn">Edit</a>
+
+                    <form method="POST" style="display:inline;">
+                        {% csrf_token %}
+                        <input type="hidden" name="action" value="delete">
+                        <input type="hidden" name="education_id" value="{{ education.id }}">
+
+                        <button type="submit"
+                                class="btn"
+                                style="background:#dc2626;"
+                                onclick="return confirm('Delete this education record?');">
+                            Delete
+                        </button>
+                    </form>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="7">No education added yet.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}

@@ -1,0 +1,105 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Certifications | Owner Panel{% endblock %}
+{% block page_heading %}Certification Management{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+    <div>
+        <h2>My Certifications</h2>
+        <p style="color:#64748b;">Manage your certificates and credentials.</p>
+    </div>
+</div>
+
+<div class="card">
+    <h3>
+        {% if editing_certification %}
+            Edit Certification
+        {% else %}
+            Add New Certification
+        {% endif %}
+    </h3>
+
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        <input type="hidden" name="action" value="save">
+
+        {% if editing_certification %}
+            <input type="hidden" name="certification_id" value="{{ editing_certification.id }}">
+        {% endif %}
+
+        {{ form.as_p }}
+
+        <button type="submit" class="btn">
+            {% if editing_certification %}
+                Update Certification
+            {% else %}
+                Add Certification
+            {% endif %}
+        </button>
+
+        {% if editing_certification %}
+            <a href="{% url 'owner:certification_list' %}" class="btn">Cancel Edit</a>
+        {% endif %}
+    </form>
+</div>
+
+<div class="page-header">
+    <h2>Saved Certifications ({{ certifications.count }})</h2>
+</div>
+
+<div class="card table-wrapper">
+    <table>
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Certificate</th>
+                <th>Organization</th>
+                <th>Visibility</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for certification in certifications %}
+            <tr>
+                <td>{{ forloop.counter }}</td>
+                <td>{{ certification.title }}</td>
+                <td>{{ certification.organization }}</td>
+                <td>
+                    {% if certification.is_visible %}
+                        Visible
+                    {% else %}
+                        Hidden
+                    {% endif %}
+                </td>
+                <td>
+                    <a href="{% url 'owner:certification_list' %}?edit={{ certification.id }}"
+                       class="btn">Edit</a>
+
+                    <form method="POST" style="display:inline;">
+                        {% csrf_token %}
+                        <input type="hidden" name="action" value="delete">
+                        <input type="hidden" name="certification_id" value="{{ certification.id }}">
+
+                        <button type="submit"
+                                class="btn"
+                                style="background:#dc2626;"
+                                onclick="return confirm('Delete this certification?');">
+                            Delete
+                        </button>
+                    </form>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="6">No certifications added yet.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}

@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Login</title>
+
+    <!-- Google Fonts for Premium Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        /* ============================================================
+           LOGIN PAGE — PREMIUM DESIGN
+           ============================================================ */
+        :root {
+            --bg-main: #E8F0E8; /* Sage green */
+            --card-bg: rgba(255, 255, 255, 0.85);
+            --ink: #1E3A2F;
+            --text: #33312E;
+            --text-muted: #6B8E6B;
+            --accent: #E88D67;
+            --border: rgba(30, 58, 47, 0.1);
+            
+            --font-display: "Fraunces", Georgia, serif;
+            --font-body: "Inter", system-ui, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--bg-main);
+            /* Soft, animated background blobs */
+            background-image: 
+                radial-gradient(circle at 15% 20%, rgba(211, 223, 209, 0.8) 0%, transparent 40%),
+                radial-gradient(circle at 85% 80%, rgba(232, 141, 103, 0.15) 0%, transparent 40%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            color: var(--text);
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Floating decorative shapes */
+        .shape-1, .shape-2 {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(40px);
+            z-index: 0;
+            animation: float 10s infinite ease-in-out alternate;
+        }
+
+        .shape-1 {
+            width: 300px; height: 300px;
+            background: rgba(107, 142, 107, 0.2);
+            top: -50px; left: -50px;
+        }
+
+        .shape-2 {
+            width: 400px; height: 400px;
+            background: rgba(232, 141, 103, 0.1);
+            bottom: -100px; right: -50px;
+            animation-delay: -5s;
+        }
+
+        @keyframes float {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(30px, 50px) scale(1.1); }
+        }
+
+        /* ============================================================
+           LOGIN CARD
+           ============================================================ */
+        .login-container {
+            width: 100%;
+            max-width: 420px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .login-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            border-radius: 24px;
+            padding: 3rem 2.5rem;
+            box-shadow: 
+                0 20px 40px -10px rgba(30, 58, 47, 0.15),
+                inset 0 0 0 1px rgba(255, 255, 255, 0.5);
+            animation: cardEnter 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+        }
+
+        .login-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 
+                0 30px 60px -15px rgba(30, 58, 47, 0.2),
+                inset 0 0 0 1px rgba(255, 255, 255, 0.7);
+        }
+
+        @keyframes cardEnter {
+            0% { opacity: 0; transform: translateY(40px) scale(0.95); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        /* ============================================================
+           TYPOGRAPHY & HEADERS
+           ============================================================ */
+        .login-header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .login-header h2 {
+            font-family: var(--font-display);
+            font-size: 2.2rem;
+            font-weight: 600;
+            color: var(--ink);
+            line-height: 1.1;
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.02em;
+        }
+
+        .admin-warning {
+            display: inline-block;
+            font-family: var(--font-body);
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--accent);
+            background: rgba(232, 141, 103, 0.1);
+            padding: 0.4rem 1rem;
+            border-radius: 999px;
+            margin-bottom: 1rem;
+            animation: pulseWarning 2s infinite;
+        }
+
+        @keyframes pulseWarning {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.8; transform: scale(0.98); }
+        }
+
+        .login-header p {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+        }
+
+        /* ============================================================
+           FORM ELEMENTS
+           ============================================================ */
+        .form-group {
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+
+        .form-group label {
+            display: block;
+            font-family: var(--font-body);
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: var(--ink);
+            margin-bottom: 0.5rem;
+            letter-spacing: 0.02em;
+        }
+
+        /* Django form inputs (re-styled) */
+        .form-group input {
+            width: 100%;
+            padding: 0.9rem 1rem;
+            font-family: var(--font-body);
+            font-size: 1rem;
+            color: var(--ink);
+            background: rgba(255, 255, 255, 0.7);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            outline: none;
+        }
+
+        .form-group input::placeholder {
+            color: #A0B69E;
+        }
+
+        .form-group input:focus {
+            background: #FFFFFF;
+            border-color: var(--text-muted);
+            box-shadow: 0 0 0 4px rgba(107, 142, 107, 0.15);
+            transform: translateY(-1px);
+        }
+
+        /* Error message */
+        .error-msg {
+            font-size: 0.85rem;
+            color: #D9534F;
+            background: rgba(217, 83, 79, 0.1);
+            padding: 0.75rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            animation: shake 0.5s ease-in-out;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+
+        /* ============================================================
+           SUBMIT BUTTON
+           ============================================================ */
+        .submit-btn {
+            width: 100%;
+            padding: 1rem;
+            font-family: var(--font-body);
+            font-size: 1rem;
+            font-weight: 600;
+            color: #FFFFFF;
+            background: var(--ink);
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+            position: relative;
+            overflow: hidden;
+            margin-top: 1rem;
+        }
+
+        /* Button hover shine effect */
+        .submit-btn::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .submit-btn:hover {
+            background: #11241D;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px -10px rgba(30, 58, 47, 0.4);
+        }
+
+        .submit-btn:hover::before {
+            left: 100%;
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+
+        /* ============================================================
+           RESPONSIVE
+           ============================================================ */
+        @media (max-width: 480px) {
+            .login-card {
+                padding: 2rem 1.5rem;
+            }
+            
+            .login-header h2 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Decorative background shapes -->
+    <div class="shape-1"></div>
+    <div class="shape-2"></div>
+
+    <div class="login-container">
+        <div class="login-card">
+            
+            <div class="login-header">
+                <span class="admin-warning">Sorry, only admin can enter</span>
+                <h2>Admin Login</h2>
+                <p>Please sign in to manage your portfolio.</p>
+            </div>
+
+            <form method="POST">
+                {% csrf_token %}
+
+                <div class="form-group">
+                    <label for="{{ form.username.id_for_label }}">Username</label>
+                    {{ form.username }}
+                </div>
+
+                <div class="form-group">
+                    <label for="{{ form.password.id_for_label }}">Password</label>
+                    {{ form.password }}
+                </div>
+
+                {% if form.errors %}
+                    <div class="error-msg">
+                        Invalid username or password. Please try again.
+                    </div>
+                {% endif %}
+
+                <button type="submit" class="submit-btn">Sign In</button>
+            </form>
+            
+        </div>
+    </div>
+
+</body>
+</html>

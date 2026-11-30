@@ -1,0 +1,104 @@
+{% extends "viewer_base.html" %}
+{% load static %}
+
+{% block title %}{{ project.title }} | Portfolio{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/portfolio.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="project-detail-page">
+    <div class="pd-container">
+
+        <!-- Back Button -->
+        <a href="{% url 'viewer:home' %}#projects" class="pd-back-btn reveal">
+            <i class="fa-solid fa-arrow-left"></i> Back to Projects
+        </a>
+
+        <!-- ================= HERO SECTION ================= -->
+        <div class="pd-hero">
+            
+            <!-- Left: Content -->
+            <div class="pd-hero-content reveal">
+                {% if project.is_featured %}
+                    <span class="pd-featured-badge">
+                        <i class="fa-solid fa-star"></i> Featured Project
+                    </span>
+                {% endif %}
+
+                <h1 class="pd-title">{{ project.title }}</h1>
+
+                <p class="pd-lead">{{ project.short_description }}</p>
+
+                <div class="pd-actions">
+                    {% if project.live_url %}
+                        <a href="{{ project.live_url }}" class="pd-btn pd-btn-primary" target="_blank" rel="noopener noreferrer">
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i> View Live Project
+                        </a>
+                    {% endif %}
+
+                    {% if project.github_url %}
+                        <a href="{{ project.github_url }}" class="pd-btn pd-btn-secondary" target="_blank" rel="noopener noreferrer">
+                            <i class="fa-brands fa-github"></i> View on GitHub
+                        </a>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Right: Image -->
+            <div class="pd-hero-visual reveal">
+                {% if project.thumbnail %}
+                    <img src="{{ project.thumbnail.url }}" alt="{{ project.title }}" class="pd-thumbnail">
+                {% else %}
+                    <div class="pd-thumbnail-placeholder">
+                        <i class="fa-regular fa-image"></i>
+                    </div>
+                {% endif %}
+            </div>
+
+        </div>
+
+        <!-- ================= ABOUT BLOCK ================= -->
+        <div class="pd-block pd-about-block reveal">
+            <div class="pd-icon-box">
+                <i class="fa-solid fa-circle-info"></i>
+            </div>
+            
+            <div class="pd-block-content">
+                <h2 class="pd-block-title">About This Project</h2>
+                {% if project.description %}
+                    <div class="pd-description">
+                        {{ project.description|linebreaks }}
+                    </div>
+                {% else %}
+                    <p class="pd-empty">No detailed description available.</p>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- ================= TECHNOLOGIES BLOCK ================= -->
+        <div class="pd-block pd-tech-block reveal">
+            <div class="pd-tech-title-wrap">
+                <i class="fa-solid fa-layer-group"></i>
+                <h2 class="pd-block-title" style="margin:0; border:none;">Technologies Used</h2>
+            </div>
+
+            {% if project.skills.all %}
+                <div class="pd-tech-tags">
+                    {% for skill in project.skills.all %}
+                        <span class="pd-tech-tag">
+                            {{ skill.name }}
+                        </span>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <p class="pd-empty">Technologies have not been listed.</p>
+            {% endif %}
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}
