@@ -26,7 +26,7 @@ load_dotenv(BASE_DIR / ".env")
 SECRET_KEY = os.getenv("SECRET_KEY")
 DEBUG = False
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ["my-portfolio-8m2g.onrender.com"]
 
 
 # Application definition
