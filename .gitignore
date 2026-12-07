@@ -16,3 +16,4 @@ db.sqlite3
 staticfiles/
 
 # Uploaded media (we will handle deployment backup separately)
+portfolio_data.json

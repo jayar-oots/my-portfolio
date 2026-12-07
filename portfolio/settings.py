@@ -25,8 +25,11 @@ load_dotenv(BASE_DIR / ".env")
 # SECURITY WARNING: keep the secret key used in production secret!
 SECRET_KEY = os.getenv("SECRET_KEY")
 DEBUG = False
-
-ALLOWED_HOSTS = ["my-portfolio-8m2g.onrender.com"]
+ALLOWED_HOSTS = [
+    "my-portfolio-8m2g.onrender.com",
+    "127.0.0.1",
+    "localhost",
+]
 
 
 # Application definition
